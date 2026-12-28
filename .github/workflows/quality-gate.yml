@@ -1,0 +1,31 @@
+name: CommonMark specification validation
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  specification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract and validate specification examples
+        run: |
+          python test/spec_tests.py --dump-tests < spec.txt > /tmp/spec-tests.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          examples = json.loads(Path("/tmp/spec-tests.json").read_text(encoding="utf-8"))
+          if not isinstance(examples, list) or not examples:
+              raise SystemExit("Specification did not produce a non-empty example list")
+          print(f"Parsed {len(examples)} CommonMark examples")
+          PY
+      - name: Validate package metadata
+        run: node -e "const p=require('./package.json'); if(!p.name || !p.version) process.exit(1)"
