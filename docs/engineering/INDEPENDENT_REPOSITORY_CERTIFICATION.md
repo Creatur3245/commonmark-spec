@@ -14,13 +14,14 @@ and replaceable by a deterministic local test double for offline tests where
 feasible.
 
 Each repository MUST own its:
--  purpose, supported interfaces, ownership/responsibility boundaries, setup
+
+- purpose, supported interfaces, ownership/responsibility boundaries, setup
   and operator documentation;
--  dependency declarations and lockfiles (where the ecosystem supports them),
+- dependency declarations and lockfiles (where the ecosystem supports them),
   configuration, license/provenance notices, and security policy;
--  test, lint, static-analysis, compatibility, build/package, and release
+- test, lint, static-analysis, compatibility, build/package, and release
   workflows appropriate to its contents;
--  failure diagnostics, artifact retention, and commit-bound certification
+- failure diagnostics, artifact retention, and commit-bound certification
   records.
 
 No repository inherits another repository's successful check, approval,
@@ -34,26 +35,26 @@ exact commit is explicitly demonstrated.
 
 Every repository MUST satisfy all applicable criteria below:
 
-1.  **Independent repository:** clean checkout; declared inputs; no undeclared
+1. **Independent repository:** clean checkout; declared inputs; no undeclared
    sibling-repository path, mutable cross-repo branch, local credential, or
    hidden workspace dependency.
-2.  **Independent execution:** documented reproducible setup and the
+2. **Independent execution:** documented reproducible setup and the
    repository's applicable validation/build/test commands run from a clean
    checkout. Network access is not assumed unless declared. Offline behavior
    and external prerequisites are explicit.
-3.  **Independent evidence:** this repository produces its own evidence bound
+3. **Independent evidence:** this repository produces its own evidence bound
    to its exact full commit SHA, including command, tool/runtime version,
    timestamp, exit status, and retrievable logs/artifacts. Hash retained
    artifacts with SHA-256. Evidence from another repository cannot substitute.
-4.  **Shared standards, not shared assumptions:** use common finding IDs and
+4. **Shared standards, not shared assumptions:** use common finding IDs and
    acceptance-criteria versions where a finding is genuinely the same. Keep
    repository-specific evidence records and claim-level results. Do not copy a
    PASS between repositories.
-5.  **Independent certification:** assess this repository against the same
+5. **Independent certification:** assess this repository against the same
    acceptance criteria and evidence rules. Partial evidence is reported as
    partial and never promoted to PASS or treated as satisfying a mandatory
    release gate.
-6.  **Optional integration:** cross-repository integrations are optional
+6. **Optional integration:** cross-repository integrations are optional
    unless explicitly declared as a product requirement. When declared,
    document interface/schema/version/authentication/failure behavior and test
    the integration separately. Integration failure does not erase an
@@ -66,31 +67,31 @@ Repository type changes the applicable test set, not the independence or
 evidence requirements. Record each check as applicable or NOT_APPLICABLE with
 a reason and reviewer approval.
 
--  **Application, service, bot, or automation:** unit/integration tests, safe
+- **Application, service, bot, or automation:** unit/integration tests, safe
   dry-run, authz/authn, secrets, dependency and supply-chain scans,
   runtime/build/package checks, and external-service contract tests. Live
   actions, payments, submissions, deployments, or destructive operations
   require separate explicit authorization and must not be used as ordinary CI
   tests.
--  **Notebook, dataset, or model:** notebook structural and execution checks,
+- **Notebook, dataset, or model:** notebook structural and execution checks,
   data/schema validation, deterministic or bounded reproducibility,
   leakage/provenance/license review, resource/runtime compatibility, and
   import/export round trips for supported formats. Record data/model versions
   and hashes. Do not claim model quality from a structural notebook check.
--  **Configuration-only repository:** syntax/schema validation, consumer/tool
+- **Configuration-only repository:** syntax/schema validation, consumer/tool
   compatibility, deterministic formatting/lint, safe fixture-based behavior
   tests, and proof that configuration is discoverable and consumed as
   documented. Do not invent application runtime tests.
--  **Documentation/specification repository:** link/reference checks,
+- **Documentation/specification repository:** link/reference checks,
   schema/example validation, rendered-output/build checks, normative
   consistency, versioning, license and attribution review, and tests of
   executable examples where present. Documentation-only scope does not excuse
   broken examples or invalid normative artifacts.
--  **Build/bootstrap/toolchain configuration:** configure/generation, clean
+- **Build/bootstrap/toolchain configuration:** configure/generation, clean
   build or representative fixture build, supported toolchain matrix, platform
   compatibility, dependency integrity, and diagnostics. If a full build is not
   meaningful, document why and test the generated/configured behavior.
--  **Mixed-content repository:** apply the union of the relevant criteria,
+- **Mixed-content repository:** apply the union of the relevant criteria,
   with explicit per-component ownership and results.
 
 ## 4. Equivalent findings and partial evidence
@@ -100,14 +101,15 @@ A finding is equivalent across repositories only when it uses the same stable
 Keep a separate evidence record for every repository and exact commit.
 
 For each finding, report:
+
 - finding ID and acceptance-criteria version;
 - repository and full commit SHA;
 - mandatory claims and each claim's result;
--  evidence sufficiency: `COMPLETE`, `PARTIAL`, `INSUFFICIENT`, `MISSING`,
+- evidence sufficiency: `COMPLETE`, `PARTIAL`, `INSUFFICIENT`, `MISSING`,
   `CONTRADICTORY`, or `NOT_REQUIRED`;
--  source citations separately from execution evidence, with exact locator,
+- source citations separately from execution evidence, with exact locator,
   title/publisher, access time, and source digest where retained;
--  evidence artifact path/URI, SHA-256, producing command/tool version,
+- evidence artifact path/URI, SHA-256, producing command/tool version,
   timestamp, and result.
 
 A repository may have stronger evidence than another for the same finding.
@@ -168,13 +170,13 @@ fabricate them.
 - [ ] Clean checkout and independent setup verified.
 - [ ] No undeclared sibling-repository dependency.
 - [ ] Repository-type applicability reviewed and justified.
--  [ ] Applicable tests, validation, security, compatibility, and build checks
+- [ ] Applicable tests, validation, security, compatibility, and build checks
   executed.
 - [ ] Failures corrected and rerun; complete logs retained.
 - [ ] Exact-commit evidence hashed and retrievable.
--  [ ] Equivalent findings use common criteria and separate repository
+- [ ] Equivalent findings use common criteria and separate repository
   evidence.
 - [ ] Partial evidence remains partial and cannot satisfy release gates.
 - [ ] Integration, if required, is separately tested and certified.
--  [ ] License, provenance, operator responsibilities, and release boundaries
+- [ ] License, provenance, operator responsibilities, and release boundaries
   reviewed.
