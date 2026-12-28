@@ -38,23 +38,23 @@ Every repository MUST satisfy all applicable criteria below:
 1. **Independent repository:** clean checkout; declared inputs; no undeclared
    sibling-repository path, mutable cross-repo branch, local credential, or
    hidden workspace dependency.
-2. **Independent execution:** documented reproducible setup and the
+1. **Independent execution:** documented reproducible setup and the
    repository's applicable validation/build/test commands run from a clean
    checkout. Network access is not assumed unless declared. Offline behavior
    and external prerequisites are explicit.
-3. **Independent evidence:** this repository produces its own evidence bound
+1. **Independent evidence:** this repository produces its own evidence bound
    to its exact full commit SHA, including command, tool/runtime version,
    timestamp, exit status, and retrievable logs/artifacts. Hash retained
    artifacts with SHA-256. Evidence from another repository cannot substitute.
-4. **Shared standards, not shared assumptions:** use common finding IDs and
+1. **Shared standards, not shared assumptions:** use common finding IDs and
    acceptance-criteria versions where a finding is genuinely the same. Keep
    repository-specific evidence records and claim-level results. Do not copy a
    PASS between repositories.
-5. **Independent certification:** assess this repository against the same
+1. **Independent certification:** assess this repository against the same
    acceptance criteria and evidence rules. Partial evidence is reported as
    partial and never promoted to PASS or treated as satisfying a mandatory
    release gate.
-6. **Optional integration:** cross-repository integrations are optional
+1. **Optional integration:** cross-repository integrations are optional
    unless explicitly declared as a product requirement. When declared,
    document interface/schema/version/authentication/failure behavior and test
    the integration separately. Integration failure does not erase an
